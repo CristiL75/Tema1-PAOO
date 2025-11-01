@@ -1,0 +1,3 @@
+/home/latcucristi7/Documents/FinancialPortfolio/build_bad/CMakeFiles/FinancialPortfolio.dir
+/home/latcucristi7/Documents/FinancialPortfolio/build_bad/CMakeFiles/edit_cache.dir
+/home/latcucristi7/Documents/FinancialPortfolio/build_bad/CMakeFiles/rebuild_cache.dir
