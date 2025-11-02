@@ -104,24 +104,3 @@ make
 ./FinancialPortfolio
 ```
 
-Mesajele programului vor indica clar momentul în care are loc copierea superficială și, la terminare, se pot observa erori de deallocare sau un comportament necoerent (segfault).
-
-## Fișiere cheie și ce să căutați acolo
-- `include/Stock.h` / `src/Stock.cpp` — constructor, destructor, copy & move constructors, get/set.
-- `include/Portfolio.h` / `src/Portfolio.cpp` — memorie dinamică (`Stock**`), addStock (alocă pe heap), destructor (eliberare heap), copy ctor (deep copy) și move ctor (transferă ownership).
-- `include/MarketSimulator.h` / `src/MarketSimulator.cpp` — modifică prețurile (arată efectele asupra obiectelor din portofoliu).
-- `src/main.cpp` — scenariu complet care adaugă acțiuni, copiază portofolii, mută și simulează piața; toate părțile semnificative afișează mesaje în consolă.
-
-## Ce să urmărești în output când rulezi programul
-- Mesaje precum `[Stock] Constructor: AAPL @ 150` la crearea acțiunilor.
-- Mesaje `[Stock] Copy constructor` când se creează copii ale `Stock`-urilor în timpul `Portfolio` copy.
-- Mesaje `[Portfolio] Copy constructor` și `[Portfolio] Move constructor` la operațiile respective.
-- La final, destructori `[Stock] Destructor: ...` și `[Portfolio] Destructor (freeing stocks)` confirmă eliberarea memoriei.
-
-## Observații și recomandări
-
-- Pentru claritate didactică am folosit pointeri nativi (`new`/`delete`) pentru a evidenția responsabilitatea manuală asupra memoriei, evitând mecanismele STL care ar ascunde aceste detalii.
-- Pot adăuga un comentariu în `include/Portfolio.h` care explică explicit ownership-ul și riscul double-delete în absența unui deep-copy.
-- Pot adăuga un `.gitignore` care exclude `build/` și directoarele auxiliare înainte de a publica repository-ul.
-
-Dacă doriți, pot aplica aceste modificări minore (`include`-uri de comentarii, `.gitignore`) sau pot oferi o scurtă interpretare a output-ului la rulare. Spuneți-mi ce preferați.
